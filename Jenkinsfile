@@ -21,7 +21,7 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                dir('SauceDemo_POM') {
+                dir('SauceDemo_POM_Pattern') {
                     bat 'npm ci'
                 }
             }
@@ -29,7 +29,7 @@ pipeline {
 
         stage('Install Playwright Browser') {
             steps {
-                dir('SauceDemo_POM') {
+                dir('SauceDemo_POM_Pattern') {
                     bat 'npx playwright install chromium firefox webkit'
                 }
 
@@ -38,7 +38,7 @@ pipeline {
 
         stage('Execute Playwright Tests') {
             steps {
-                dir('SauceDemo_POM') {
+                dir('SauceDemo_POM_Pattern') {
                     bat 'npx playwright test'
                 }
             }
@@ -49,7 +49,7 @@ pipeline {
     post {
         always {
             archiveArtifacts(
-                artifacts: 'SauceDemo_POM/playwright-report/**, SauceDemo_POM/test-results/**',
+                artifacts: 'SauceDemo_POM_Pattern/playwright-report/**, SauceDemo_POM_Pattern/test-results/**',
                 allowEmptyArchive: true
             )
         }
